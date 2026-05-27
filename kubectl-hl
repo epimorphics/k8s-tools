@@ -152,7 +152,10 @@ else:
     table.field_names = ["Node", "Phase", "Namespace", "Pod", "Created", "R/I S/R/C E"]
 
 # Get the pods
-ret = v1.list_pod_for_all_namespaces(watch=False,label_selector=args.label_selector)
+try:
+    ret = v1.list_pod_for_all_namespaces(watch=False,label_selector=args.label_selector)
+except client.exceptions.ApiException as e:
+    exit(1)
 for item in ret.items:
     # Filter by namespace
     # print(item.metadata.name, item.metadata.namespace, item.spec.node_name, item.status.phase)
