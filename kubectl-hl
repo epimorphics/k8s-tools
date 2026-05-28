@@ -98,7 +98,10 @@ if (args.nodes):
     nodes = args.nodes.split(",")
 else:
     nodes = []
-    node_list = v1.list_node(label_selector=('eks.amazonaws.com/nodegroup = %s' % args.nodegroup) if (args.nodegroup) else None)
+    try:
+        node_list = v1.list_node(label_selector=('eks.amazonaws.com/nodegroup = %s' % args.nodegroup) if (args.nodegroup) else None)
+    except:
+        exit(1)
     for item in node_list.items:
         if (args.version):
             if (re.search(args.version, item.status.node_info.kubelet_version)):
