@@ -19,6 +19,7 @@ kubectl get pods -Aw | hl.pl
 
 #### Ubuntu Packages
 
+* python3-dateparser
 * python3-simplejson
 * python3-prettytable
 * python3-google-auth

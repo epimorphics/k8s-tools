@@ -6,7 +6,7 @@ import re
 import simplejson
 import time
 import dateparser
-from prettytable import PrettyTable,PLAIN_COLUMNS,DOUBLE_BORDER,MARKDOWN
+from prettytable import PrettyTable,TableStyle
 
 # https://github.com/kubernetes-client/python/tree/master/kubernetes/docs
 from kubernetes import client, config
@@ -138,11 +138,11 @@ def Age(past):
 table = PrettyTable()
 table.align = "l"
 if (args.noborders):
-    table.set_style(PLAIN_COLUMNS)
+    table.set_style(TableStyle.PLAIN_COLUMNS)
 elif (args.double_borders):
-    table.set_style(DOUBLE_BORDER)
+    table.set_style(TableStyle.DOUBLE_BORDER)
 elif (args.markdown):
-    table.set_style(MARKDOWN)
+    table.set_style(TableStyle.MARKDOWN)
 if (args.noheaders):
     table.header = False
 
